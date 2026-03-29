@@ -93,7 +93,7 @@ python app.py
 
 ```bash
 # Clone the repository
-git https://github.com/recaiakdemir/Ra-PureDOC-AI-Watermark-Remover.git
+git clone  https://github.com/recaiakdemir/Ra-PureDOC-AI-Watermark-Remover.git
 cd ra-puredoc-ai-watermark-remover
 
 # Create and activate virtual environment
