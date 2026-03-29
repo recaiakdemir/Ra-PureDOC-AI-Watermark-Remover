@@ -1,0 +1,36 @@
+FROM python:3.10-slim
+
+WORKDIR /app
+
+# 1. Sistem bağımlılıkları
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libgl1 \
+    libglib2.0-0 \
+    libsm6 \
+    libxext6 \
+    libxrender1 \
+    build-essential gcc \
+    && rm -rf /var/lib/apt/lists/*
+
+# 2. Pip güncelleme
+RUN pip install --no-cache-dir --upgrade pip
+
+# 3. Bağımlılık dosyalarını kopyala
+COPY requirements_main.txt .
+COPY requirements_torch.txt .
+
+# 4. Önce TORCH (CPU) kur (En ağır ve riskli olan)
+RUN pip install --no-cache-dir \
+    --index-url https://download.pytorch.org/whl/cpu \
+    -r requirements_torch.txt
+
+# 5. Sonra diğerlerini kur (Çakışma olursa pip burada otomatik çözecek)
+RUN pip install --no-cache-dir -r requirements_main.txt
+
+# 6. Uygulama dosyaları
+COPY . .
+RUN mkdir -p static/uploads
+
+EXPOSE 5000
+
+CMD ["python", "app.py"]

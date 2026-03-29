@@ -1,0 +1,41 @@
+# 1. Aşama: Python 3.10-slim kullanarak hafif bir temel oluşturuyoruz
+FROM python:3.10-slim
+
+# Çalışma dizinini belirle
+WORKDIR /app
+
+# 2. Sistem bağımlılıklarını ve temizliği tek katmanda birleştiriyoruz
+# 'git' eğer runtime'da lazım değilse çıkarılabilir, imajı büyütür.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libgl1 \
+    libglib2.0-0 \
+    libsm6 \
+    libxext6 \
+    libxrender1 \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+
+# 3. Pip güncellenir ve bağımlılıklar kopyalanır
+# requirements.txt içinde versiyon belirtmeniz stabilite için önerilir.
+COPY requirements_GPU.txt .
+
+# 4. PyTorch ve diğer kütüphaneleri akıllıca kuruyoruz
+# --no-cache-dir geçici dosyaları siler, --extra-index-url bağımlılık çakışmalarını önler
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir \
+    torch torchvision torchaudio \
+    --index-url https://download.pytorch.org/whl/cu121 && \
+    pip install --no-cache-dir -r requirements_GPU.txt
+
+# 5. Uygulama dosyalarını en son kopyalıyoruz
+# Bu sayede kod değiştiğinde yukarıdaki ağır 'pip install' katmanları tekrar çalışmaz.
+COPY . .
+
+# 6. Güvenlik için root olmayan bir kullanıcı eklemek iyi bir pratiktir (Opsiyonel)
+# RUN useradd -m myuser && chown -R myuser /app
+# USER myuser
+
+EXPOSE 5000
+
+# Flask için sinyal yönetimini iyileştiren JSON array formatı
+CMD ["python", "app.py"]

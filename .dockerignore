@@ -1,0 +1,94 @@
+# ==========================================
+# Git
+# ==========================================
+.git
+.gitignore
+
+# ==========================================
+# Python Cache & Artifacts
+# ==========================================
+__pycache__/
+*.py[cod]
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+
+# ==========================================
+# Virtual Environments
+# ==========================================
+venv/
+venv_app/
+env/
+.venv/
+
+# ==========================================
+# Build & Distribution
+# ==========================================
+build/
+dist/
+*.egg-info/
+*.egg
+develop-eggs/
+eggs/
+.eggs/
+
+# ==========================================
+# IDE & Editor Files
+# ==========================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ==========================================
+# Testing & Coverage
+# ==========================================
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+tests/
+test/
+
+# ==========================================
+# OS Files
+# ==========================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==========================================
+# Documentation (not needed in image)
+# ==========================================
+README.md
+LICENSE
+social-media-posts.md
+*.md
+
+# ==========================================
+# Runtime Output Files
+# ==========================================
+output/
+*.log
+static/uploads/
+*.pdf
+*.png
+*.jpg
+*.jpeg
+
+# ==========================================
+# Assets (sample images for demo)
+# ==========================================
+assets/
+
+# ==========================================
+# Docker Files (use docker-compose.yml only)
+# ==========================================
+Docker/
+CPUDockerfile
+GPUDockerfile
+*Dockerfile*
+docker-compose.override.yml

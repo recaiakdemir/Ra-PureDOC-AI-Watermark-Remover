@@ -1,0 +1,30 @@
+# ==========================================
+# PureDoc - AI Document Watermark Remover
+# Python Dependencies
+# ==========================================
+
+# Web Framework
+flask>=3.0.0
+flask-cors>=4.0.0
+
+# Image Processing
+opencv-python-headless>=4.8.0
+pillow>=10.0.0
+numpy>=1.24.0
+
+# PDF Processing
+pymupdf>=1.23.0
+
+# OCR & AI
+easyocr>=1.7.0
+torch>=2.0.0
+torchvision>=0.15.0
+
+# HTTP Requests
+requests>=2.31.0
+
+# ==========================================
+# Optional: For local development only
+# (Not needed when using Docker)
+# ==========================================
+# iopaint>=0.7.0  # Only if running IOPaint locally without Docker

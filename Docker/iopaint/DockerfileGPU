@@ -1,0 +1,32 @@
+# 1. 'devel' yerine 'runtime' kullanarak ciddi tasarruf sağlıyoruz.
+FROM nvidia/cuda:12.1.1-cudnn8-runtime-ubuntu22.04
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONUNBUFFERED=1 \
+    IO_PAINT_CACHE=/root/.cache
+
+# Sistem paketlerini kur ve temizle
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3.10 \
+    python3-pip \
+    python3.10-dev \
+    libgl1 \
+    libglib2.0-0 \
+    curl \
+    git \
+    && ln -sf /usr/bin/python3.10 /usr/bin/python3 \
+    && rm -rf /var/lib/apt/lists/*
+
+# Pip güncelleme ve Torch kurulumu (Cache kullanmadan)
+RUN curl -sS https://bootstrap.pypa.io/get-pip.py | python3 && \
+    python3 -m pip install --no-cache-dir --upgrade pip setuptools wheel && \
+    python3 -m pip install --no-cache-dir torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121 && \
+    python3 -m pip install --no-cache-dir iopaint
+
+# Model indirme
+RUN python3 -m iopaint download --model lama
+
+WORKDIR /workspace
+EXPOSE 7860
+
+CMD ["python3", "-m", "iopaint", "start", "--model", "lama", "--device", "cuda", "--host", "0.0.0.0", "--port", "7860"]
